@@ -7,6 +7,9 @@ import PartnerPortals from './crm/PartnerPortals';
 import PredictiveConversationalAI from './crm/PredictiveConversationalAI';
 import CustomAnalytics from './crm/CustomAnalytics';
 import Integrations from './crm/Integrations';
+import CustomerService from './crm/CustomerService';
+import BillingQuotes from './crm/BillingQuotes';
+import ContactAccountManagement from './crm/ContactAccountManagement';
 
 export default function CRMPipeline() {
   const [activeTab, setActiveTab] = useState('Lead Management');
@@ -15,6 +18,9 @@ export default function CRMPipeline() {
     { name: 'Lead Management', icon: 'person_add' },
     { name: 'Sales Execution', icon: 'view_kanban' },
     { name: 'Marketing Automation', icon: 'campaign' },
+    { name: 'Accounts & Contacts', icon: 'contact_page' },
+    { name: 'Customer Service', icon: 'support_agent' },
+    { name: 'Billing & Quotes', icon: 'receipt_long' },
     { name: 'Field Force', icon: 'location_on' },
     { name: 'Partner Portals', icon: 'handshake' },
     { name: 'Predictive & Conv AI', icon: 'smart_toy' },
@@ -30,6 +36,12 @@ export default function CRMPipeline() {
         return <SalesExecution />;
       case 'Marketing Automation':
         return <MarketingAutomation />;
+      case 'Accounts & Contacts':
+        return <ContactAccountManagement />;
+      case 'Customer Service':
+        return <CustomerService />;
+      case 'Billing & Quotes':
+        return <BillingQuotes />;
       case 'Field Force':
         return <FieldForceAutomation />;
       case 'Partner Portals':

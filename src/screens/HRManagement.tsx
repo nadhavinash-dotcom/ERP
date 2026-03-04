@@ -11,6 +11,7 @@ import Payroll from './hr/Payroll';
 import TimeAndAttendance from './hr/TimeAndAttendance';
 import LeaveManagement from './hr/LeaveManagement';
 import ExitManagement from './hr/ExitManagement';
+import BenefitsAdministration from './hr/BenefitsAdministration';
 
 interface HRManagementProps {
   role: string;
@@ -29,6 +30,7 @@ export default function HRManagement({ role }: HRManagementProps) {
     { name: 'Time & Attendance', icon: 'schedule' },
     { name: 'Leave Management', icon: 'event_note' },
     { name: 'Payroll', icon: 'account_balance_wallet' },
+    { name: 'Benefits Admin', icon: 'health_and_safety' },
     { name: 'Performance Analytics', icon: 'trending_up' },
     { name: 'Learning & Dev', icon: 'school' },
     { name: 'Exit Management', icon: 'logout' },
@@ -37,10 +39,10 @@ export default function HRManagement({ role }: HRManagementProps) {
   const tabs = allTabs.filter(tab => {
     if (role === 'employer') return true;
     if (role === 'hr_head') {
-      return ['Core HR', 'Workforce Planning', 'Performance Analytics', 'Payroll', 'Learning & Dev', 'Exit Management'].includes(tab.name);
+      return ['Core HR', 'Workforce Planning', 'Performance Analytics', 'Payroll', 'Benefits Admin', 'Learning & Dev', 'Exit Management'].includes(tab.name);
     }
     if (role === 'hr_executive') {
-      return ['Job Postings', 'Candidate Pipeline', 'Interviews', 'Offer & Onboarding', 'Time & Attendance', 'Leave Management'].includes(tab.name);
+      return ['Job Postings', 'Candidate Pipeline', 'Interviews', 'Offer & Onboarding', 'Time & Attendance', 'Leave Management', 'Benefits Admin'].includes(tab.name);
     }
     return false;
   });
@@ -71,6 +73,8 @@ export default function HRManagement({ role }: HRManagementProps) {
         return <LeaveManagement />;
       case 'Payroll':
         return <Payroll />;
+      case 'Benefits Admin':
+        return <BenefitsAdministration />;
       case 'Performance Analytics':
         return <PerformanceAnalytics />;
       case 'Learning & Dev':
